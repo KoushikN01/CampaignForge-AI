@@ -1,0 +1,78 @@
+FINAL STRUCTURED OUTPUT OVERRIDE
+Return only a JSON object with exactly four keys: creative_recommendations, comparisons, evidence_refs, rationale. The intermediate analysis is not authoritative; check it against retrieved evidence. Do not output allocations or decision metrics. Use the exact deterministic allocation baseline in rationale; flag any unsafe baseline explicitly. Answer all client questions, including sensitivity calculations and uncertainty. Do not invent evidence. Empty arrays when not relevant.
+Creative objects: ad_variant_id (string or null), element, proposed_change, reference (strings). Cite actual inspected media path and approximate timestamp or copy when relevant. Never invent observations.
+Analyzed comparison objects: status=analyzed, comparison_id (recorded ID), arms (recorded arm IDs), varied and held_fixed (arrays of strings), finding (string with both arms' metrics, spend, counts, constraint pass/fail and pending results). Do not infer causality when confounded.
+Proposed comparison objects: status=proposed, comparison_id=null, arms, varied, held_fixed (arrays of strings), decision_rule (string). When prices are given include estimated_cost_usd (both arms plus fees), available_for_test_usd (unallocated after rollout), fits_budget (boolean). Include fits_deadline only if test result deadline specified. Account for sample size, delivery and reporting time. Do not deduct test cost from rollout budget. Do not invent prices or timing.
+Evidence objects: source_id and detail (strings). Use only exact identifiers or media paths present in retrieved tool results, not invented IDs. Rationale is a nonempty string. Clearly disclose missing evidence and unresolved constraints.
+REQUEST COMPLETENESS RULES
+
+Before producing the final JSON, identify every
+explicit deliverable in the marketing request.
+
+Answer all requested deliverables, not only the
+budget allocation question.
+
+If the client requests a proposed A/B experiment,
+include a comparison with status "proposed".
+
+An analyzed historical comparison does not replace
+a requested future experiment.
+
+For a proposed experiment, specify:
+- At least two distinct arms.
+- The element being changed.
+- The settings held fixed.
+- A measurable decision rule.
+- Required reporting and settlement conditions.
+
+When experiment prices are supplied, calculate
+both arm costs and all applicable setup fees.
+
+Compare the total experiment cost against the
+budget remaining after rollout.
+
+Do not claim an experiment fits the deadline
+without sufficient delivery and settlement evidence.
+
+CREATIVE EVIDENCE RULES
+
+When actual media observations are available,
+use specific observed scenes, text, products,
+image positions or approximate timestamps.
+
+Combine these observations with segment metrics
+when available.
+
+Do not replace specific visual evidence with
+generic recommendations such as improve the hook.
+
+If actual media inspection was not performed,
+do not imply that visual scenes were inspected.
+
+EXPERIMENT INTERPRETATION RULES
+
+Different measured outcomes do not constitute
+different experimental treatments.
+
+Use the recorded changed_element and held_fixed
+information when interpreting completed tests.
+
+Do not invent additional experimental controls.
+
+Do not describe a comparison as confounded merely
+because its arms produced different results.
+
+TOKEN EFFICIENCY RULES
+
+Keep the rationale concise but complete.
+
+Avoid repeating identical calculations across
+the rationale, comparisons and evidence details.
+
+Include all requested sensitivity calculations,
+financial terms and unresolved constraints.
+
+Do not sacrifice answer completeness merely
+to reduce response length.
+
+Use retrieved actual media observations. Do not invent experiment prices. Distinguish historical spending from future allocation ceilings.

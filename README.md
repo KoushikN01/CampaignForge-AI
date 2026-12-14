@@ -1,137 +1,306 @@
-# HackerRank Orchestrate - December 2026
+# CampaignForge AI
 
-## Are the Campaigns Working?
+### Evidence-Driven Marketing Intelligence & Agentic AI
 
-Build an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
+CampaignForge AI is an intelligent marketing decision-making system that combines agentic AI, multimodal analysis, structured data retrieval and deterministic financial calculations to help businesses understand campaign performance and make better advertising decisions.
 
-Across 30 client campaigns, decide which ads to fund, where to run them, and how much to spend. Use each client’s goal, the metric they need to protect, and the evidence available at the decision date.
+I developed this project during the HackerRank Orchestrate December 2026 hackathon to explore how AI agents can solve complex business problems using real evidence rather than relying entirely on language model predictions.
 
-Inspect the copy, image, or video when it could change your recommendation. Use completed A/B comparisons to explain what the evidence supports, or propose a future test when the client needs more evidence.
+The main idea behind CampaignForge is simple: AI should not just generate recommendations. It should understand the available evidence, validate its decisions and explain why a particular recommendation makes sense.
 
-Read [`problem_statement.md`](./problem_statement.md) for the complete challenge contract.
+## Project Overview
 
----
+Marketing campaigns generate large amounts of data across advertisements, audiences, placements, conversion reports, creative assets and experimentation results.
 
-## Quick Start
+Manually analysing these different sources becomes difficult, especially when decisions involve multiple business constraints and limited budgets.
 
-Clone the repository and open it at the root.
+CampaignForge AI addresses this problem by bringing these data sources together through an intelligent agent that can retrieve relevant information, calculate performance metrics, analyse advertising creatives and recommend evidence-backed marketing decisions.
 
-```bash
-git clone https://github.com/interviewstreet/hackerrank-orchestrate-december26.git
-cd hackerrank-orchestrate-december26
-```
+The system was designed around a challenge involving 30 marketing campaigns and 500 marketing decision requests.
 
-Start your AI coding tool from the repository root. Follow the per-turn logging format in [`AGENTS.md`](./AGENTS.md).
+## Key Features
 
-Build your agent and evaluator in `code/`. Use the Python starter files or another language, and document your setup and run commands in your solution README.
+- **Agentic AI Orchestration:** A custom tool-calling agent that retrieves evidence, understands campaign requirements and generates contextual recommendations.
 
-- Read the supplied files in `dataset/` and use the sample requests and worked plans to check your implementation.
-- Generate one campaign plan for each request in `dataset/marketing_requests.csv`. Write the generated file to `output.csv` in the repository root.
-- Run your evaluator on the agent traces for the scored requests and include the results in `code.zip`.
+- **Intelligent Evidence Retrieval:** Retrieves relevant campaign information from multiple SQLite databases, structured reports and campaign briefs.
 
-After implementing the Python starter, run it with the command below.
+- **Campaign Performance Analysis:** Calculates advertising metrics using deterministic Python logic instead of relying on the LLM for numerical accuracy.
 
-```bash
-python3 code/main.py
-```
+- **Budget Allocation:** Recommends budget distributions while respecting spending limits, advertisement eligibility and campaign objectives.
 
-The blank template at [`dataset/output.csv`](./dataset/output.csv) shows the required header. Submit the `output.csv` generated at the repository root.
+- **Multimodal Creative Analysis:** Analyses advertising images and videos to identify creative characteristics and support improvement recommendations.
 
----
+- **A/B Testing Analysis:** Evaluates available experimentation evidence and supports recommendations for future advertising tests.
 
-## Dataset
+- **Time-Aware Decision Making:** Uses reporting cutoff dates to avoid introducing information that was unavailable when a decision needed to be made.
 
-The supplied performance figures are synthetic. Each request is a separate client decision from the campaign archive. Use `case_id` to find the evidence for that request and `campaign_id` to find the shared brief.
+- **Evidence-Backed Recommendations:** Connects marketing decisions to relevant campaign data and supporting evidence.
 
-| File or folder | Contents |
-| --- | --- |
-| [`marketing_requests.csv`](./dataset/marketing_requests.csv) | 500 scored requests with decision dates, budgets, and metric rules |
-| [`sample_marketing_requests.csv`](./dataset/sample_marketing_requests.csv) | 37 sample requests |
-| [`sample_output.csv`](./dataset/sample_output.csv) | 37 worked plans matched to the sample requests by `case_id` |
-| [`campaign_briefs/`](./dataset/campaign_briefs/) | Goals, target audiences, success criteria, budgets, and deadlines for 30 campaigns |
-| [`ads.sqlite`](./dataset/ads.sqlite) | Client and competitor ad copy, call-to-action labels, and media paths |
-| [`media/`](./dataset/media/) | Creative assets referenced in the ad catalog |
-| [`case_scopes.sqlite`](./dataset/case_scopes.sqlite) | Markets, audiences, placements, eligibility, and scope caps |
-| [`delivery_report.sqlite`](./dataset/delivery_report.sqlite) | Ads that ran, delivery dates, impressions, engagement, and spend |
-| [`outcome_reports.sqlite`](./dataset/outcome_reports.sqlite) | Funnel counts and qualifying outcomes by reporting date |
-| [`secondary_reports.sqlite`](./dataset/secondary_reports.sqlite) | Secondary metric counts, denominators, and observation windows |
-| [`ad_limits.sqlite`](./dataset/ad_limits.sqlite) | Ad-specific spending and fulfillment limits |
-| [`ab_tests.sqlite`](./dataset/ab_tests.sqlite) | Completed A/B comparisons and the deliveries assigned to each arm |
-| [`video_segment_metrics.sqlite`](./dataset/video_segment_metrics.sqlite) | Playback and CTA engagement by timestamp range for selected videos |
-| [`output.csv`](./dataset/output.csv) | Blank submission template |
+- **Structured Output Generation:** Converts agent decisions into validated, machine-readable outputs.
 
-See the [problem statement](problem_statement.md#input) for how to use the request fields and reporting cutoff.
+- **Fault Tolerance:** Implements retry mechanisms, checkpoint recovery and caching to handle API failures and interrupted executions.
 
----
+- **Evaluation and Observability:** Tracks model usage, execution traces, validation results and regression tests.
 
-## Output
+## Technology Stack
 
-Write `output.csv` with these columns in this exact order.
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Core application and agent development |
+| Google Gemini | Contextual reasoning and multimodal analysis |
+| Google GenAI SDK | LLM integration and tool calling |
+| SQLite | Structured campaign data retrieval |
+| SQL | Evidence extraction and filtering |
+| JSON | Structured agent responses |
+| CSV | Input requests and final decision outputs |
+| hashlib / SHA-256 | Content-based caching |
+| unittest | Automated regression testing |
+| Git and GitHub | Version control |
+| Cursor and VS Code | Development and debugging |
+| PowerShell | Local execution and automation |
+
+## System Architecture
+
+CampaignForge follows a hybrid architecture that combines language model intelligence with deterministic business logic.
 
 ```text
-case_id,allocations_json,unallocated_budget_usd,decision_metrics_json,creative_recommendations_json,comparisons_json,evidence_refs_json,rationale
+Marketing Decision Request
+           |
+           v
+    Agent Orchestrator
+           |
+           v
+    Evidence Retrieval
+    |       |        |
+ Campaign  SQLite   Media
+ Briefs    Reports  Assets
+    |       |        |
+           v
+    Evidence Processing
+           |
+           v
+    Gemini AI Reasoning
+           |
+           v
+    Deterministic Engines
+    |       |        |
+ Metrics  Budget   Constraint
+ Engine   Engine   Validation
+           |
+           v
+    Decision Validation
+           |
+           v
+    Structured Output
+           |
+           v
+ Evaluation and Usage Tracking
 ```
 
-Include exactly 500 data rows, one per scored `case_id`. Each plan gives the recommended ad variants, scopes, and amounts, plus the unallocated budget, supporting metrics and citations, and a brief rationale. Include a creative recommendation or A/B comparison where the request calls for one.
+Rather than allowing the language model to control every calculation, the system separates contextual reasoning from numerical and financial operations.
 
-Each `_json` column holds a JSON array of objects. Use `[]` for an empty array, `null` for a pending or undefined value, and `0` for a measured zero. Use the [JSON field guide](./dataset/output_json.md) as references.
+This approach improves reliability and makes the resulting decisions easier to validate.
 
----
+## How It Works
 
-## Evaluation
+### 1. Understanding the Request
 
-Scoring considers whether each plan uses eligible ads and placements, reconciles to the request budget, and supports the client’s objective and secondary limit. It also considers whether the metrics, creative recommendations, comparison findings or test proposals, citations, and rationale follow from the evidence available by `as_of`.
+The agent receives a marketing decision request containing campaign information, business objectives, reporting dates and relevant constraints.
 
-Build and run an evaluator on your agent’s full scored run. Check how the agent retrieved evidence, reasoned about the available results, and reached its final decision. Include the following files in `code.zip`.
+It identifies what information is required before making a recommendation.
 
-```text
-evaluation/evaluation.md
-evaluation/usage_report.md
-```
----
+### 2. Retrieving Evidence
 
-## Chat Transcript
+The agent retrieves information from campaign briefs and structured SQLite databases.
 
-Keep an append-only `log.txt` beside `AGENTS.md`. Each turn should include `User Prompt`, `Agent Response Summary`, `Actions`, and `Context`. Mark any summaries, omissions, and redactions. Follow the [development transcript format](./AGENTS.md#development-transcript).
+Depending on the request, this can include advertisement performance, delivery reports, conversion outcomes, secondary metrics, budget limits, experiment results and video segment metrics.
 
-Export the coding-agent sessions you used to build the solution into `agent-trace.zip`. Put it alongside `log.txt` at the root of `chat_transcript.zip`. Follow the [trace export instructions](./agent_trace_instructions.md).
+The retrieval layer applies reporting cutoff dates and resolves relevant report revisions.
 
-```text
-chat_transcript.zip
-├── log.txt
-└── agent-trace.zip
-```
+### 3. Processing Campaign Metrics
 
----
+The retrieved evidence is processed using deterministic Python functions.
 
-## Packaging and Submission
+The system distinguishes between confirmed values, pending information, unavailable data and projected results.
 
-| Item | Description |
-| --- | --- |
-| `code.zip` | Runnable agent, evaluator, and tools, plus prompts, dependencies, configuration templates, a solution README, scored agent traces, and both evaluation reports |
-| `output.csv` | Generated campaign plans for the 500 scored requests |
-| `chat_transcript.zip` | Development log and exported coding-agent session traces |
+This is important because missing information should not automatically be interpreted as zero.
 
-Include setup instructions and commands to reproduce `output.csv` and the evaluator results in your solution README. Explain how your agent uses comparisons, how your evaluator reviews decisions, and any nondeterminism that affects reproducibility.
+### 4. AI Reasoning
 
-From the repository root, archive the contents of `code/` so the reports land at `evaluation/evaluation.md` and `evaluation/usage_report.md` inside the ZIP. Follow the [Code ZIP instructions](SUBMISSION.md#code-zip) to exclude local files, and move any earlier `code.zip` aside before packaging.
+Gemini is used to understand campaign context, interpret retrieved evidence and generate recommendations.
 
-**macOS and Linux**
+The agent can call additional tools when more information is required.
+
+The language model focuses primarily on contextual understanding, creative interpretation and recommendation reasoning.
+
+### 5. Multimodal Creative Analysis
+
+CampaignForge supports the analysis of advertising images and videos.
+
+The system uses visual evidence to understand creative characteristics and support recommendations related to messaging, presentation and advertising effectiveness.
+
+Content-based caching helps avoid unnecessary repeated analysis of the same media assets.
+
+### 6. Budget Optimization
+
+A deterministic allocation engine evaluates eligible advertisements and spending constraints.
+
+The system uses campaign objectives and available performance evidence to recommend budget distributions.
+
+Financial calculations are handled separately from the language model, with cent-level allocation logic to improve consistency.
+
+When available evidence does not justify additional spending, the system can leave part of the budget unallocated.
+
+### 7. Experimentation and Comparisons
+
+The agent evaluates available A/B testing evidence and advertisement comparisons.
+
+It distinguishes between completed experiments and proposed future tests.
+
+Recommendations consider available evidence, campaign requirements and practical testing constraints.
+
+### 8. Validation and Output Generation
+
+Before generating the final response, the system validates the recommendation against the relevant business rules and output requirements.
+
+Validated decisions are converted into structured JSON fields and CSV records.
+
+### 9. Evaluation and Monitoring
+
+The evaluation pipeline checks structural correctness, evidence coverage and business constraints.
+
+Execution traces and model usage information help identify failures, understand agent behaviour and improve the implementation.
+
+## Why I Used a Hybrid Agent Architecture
+
+One of the main challenges I encountered was deciding which operations should be handled by AI and which should remain deterministic.
+
+Language models are useful for understanding complex instructions, interpreting creative content and generating contextual explanations. However, financial calculations and strict business constraints require predictable behaviour.
+
+To address this, I implemented a custom single-orchestrator architecture supported by specialized tools and deterministic processing engines.
+
+This allowed me to combine the flexibility of an AI agent with the reliability of traditional software engineering.
+
+## Reliability and Error Handling
+
+During development, I encountered practical challenges involving API rate limits, repeated model calls, incomplete evidence and interrupted execution.
+
+To improve reliability, the system incorporates:
+
+- Retry and backoff mechanisms for temporary API failures.
+- Content-based caching for repeated media analysis.
+- Checkpoint-based execution recovery.
+- Structured response validation.
+- Model usage and token tracking.
+- Regression testing for critical business logic.
+- Evidence and constraint validation.
+
+These mechanisms were particularly important when processing hundreds of marketing requests.
+
+## Testing and Evaluation
+
+The project includes automated regression tests covering important parts of the evidence retrieval, metric calculation, budget allocation and validation workflows.
+
+The system was developed to process the challenge's 500 scored marketing requests.
+
+The evaluation workflow checks output structure, evidence availability and business constraints. It also identifies cases that require further review.
+
+Automated validation does not guarantee that every marketing recommendation is semantically correct or globally optimal. Creative interpretation and causal reasoning may still require human review.
+
+No official competition ranking or accuracy score is claimed in this repository.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12
+- Git
+- A supported Google Gemini API key
+- Compatible campaign data and media assets
+
+Clone the repository:
 
 ```bash
-(cd code && zip -r ../code.zip . -x '__pycache__/*' '*/__pycache__/*' '.venv/*' '*/.venv/*' 'node_modules/*' '*/node_modules/*')
+git clone https://github.com/KoushikN01/CampaignForge-AI.git
+cd CampaignForge-AI
 ```
 
-**Windows PowerShell**
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment on Windows:
 
 ```powershell
-Compress-Archive -Path .\code\* -DestinationPath .\code.zip
+.\.venv\Scripts\Activate.ps1
 ```
 
-### Submit with Orchestrate MCP
+Install the dependencies using the dependency file included in the repository.
 
-1. Open the [December challenge](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working), click **Setup MCP**, and follow the instructions for your coding assistant. If prompted, sign in with the HackerRank account you registered with and authorize the connection.
-2. Open this repository in your assistant. When your solution is ready, ask **“Help me prepare my December Orchestrate submission.”** Your assistant can check the live requirements and help prepare `code.zip`, `output.csv`, and `chat_transcript.zip` using [SUBMISSION.md](SUBMISSION.md).
-3. Review the files, then ask **“Upload my prepared files and ask me before final submission.”** Check the file list and any warnings before confirming. After final submission, complete the AI interview before its deadline.
+Configure your Gemini API credentials using the provided environment configuration template.
 
-You can also upload directly on the challenge page. See [Step 3 · Submit your work](https://help.hackerrank.com/articles/3728112689-hackerrank-orchestrate?lang=en#step-3-submit-your-work) for both options.
+The original implementation uses the following entry point from the repository root:
+
+```bash
+python code/main.py
+```
+
+Compatible input data must be available before running the complete evaluation workflow.
+
+## Data Availability
+
+This project was originally developed using the HackerRank Orchestrate challenge dataset.
+
+The original competition datasets, campaign databases, media assets, private transcripts and credentials are not distributed as part of this portfolio repository.
+
+The source code is shared to demonstrate the engineering approach, agent architecture and implementation.
+
+## Challenges and Learnings
+
+Building CampaignForge helped me understand that developing an AI agent involves much more than connecting an application to a language model.
+
+Some of my key learnings include:
+
+- Designing tools that retrieve relevant and reliable evidence.
+- Separating AI reasoning from deterministic calculations.
+- Handling incomplete and time-sensitive business information.
+- Integrating multimodal models with structured data.
+- Managing API quotas and execution costs.
+- Building recovery mechanisms for long-running workflows.
+- Validating AI-generated decisions against business rules.
+- Understanding the limitations of automated evaluation.
+
+This project gave me practical experience in building an end-to-end agentic AI system for a complex business use case.
+
+## Future Improvements
+
+- Independent evaluation of recommendation quality.
+- Improved mathematical budget optimization.
+- Provider-independent LLM integration.
+- Parallel execution with controlled API concurrency.
+- Human review workflows for uncertain recommendations.
+- Interactive marketing analytics dashboard.
+- Deployment as a scalable backend service.
+
+## About the Developer
+
+**Koushik N V**
+
+MCA Graduate | Python Developer | Agentic AI & Generative AI Enthusiast
+
+I enjoy building practical AI-powered applications that combine intelligent reasoning, backend engineering and real-world problem-solving.
+
+CampaignForge AI represents my interest in developing AI systems that go beyond conversational responses and support meaningful, evidence-driven decisions.
+
+- GitHub: https://github.com/KoushikN01
+- LinkedIn: https://www.linkedin.com/in/koushik-n-v/
+
+## Acknowledgements
+
+Developed as part of the HackerRank Orchestrate December 2026 hackathon.
+
+Thanks to HackerRank for providing a challenging opportunity to explore agentic AI, multimodal reasoning and real-world marketing decision-making.
+
+This repository is a portfolio presentation of my implementation and learning experience.

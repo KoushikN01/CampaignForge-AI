@@ -1,0 +1,1064 @@
+﻿
+================================================================================
+CAMPAIGNFORGE AI - DATASET INSPECTION
+================================================================================
+Repository: C:\Users\KAUSHIK N RAJ\OneDrive\Desktop\hackerank\hackerrank-orchestrate-december26
+Dataset: C:\Users\KAUSHIK N RAJ\OneDrive\Desktop\hackerank\hackerrank-orchestrate-december26\dataset
+Database access: READ ONLY
+SQLite databases found: 8
+
+================================================================================
+DATABASE: ab_tests.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: ab_tests
+------------------------------------------------------------
+Total records: 210
+
+Columns:
+  comparison_id                  TEXT            PK=1 NOT_NULL=1
+  arm_id                         TEXT            PK=2 NOT_NULL=1
+  delivery_id                    TEXT            PK=3 NOT_NULL=1
+  assignment_method              TEXT            PK=0 NOT_NULL=1
+  changed_element                TEXT            PK=0 NOT_NULL=1
+  held_fixed                     TEXT            PK=0 NOT_NULL=1
+  reported_on                    TEXT            PK=0 NOT_NULL=1
+
+Table definition:
+CREATE TABLE "ab_tests" (
+        comparison_id TEXT NOT NULL,
+        arm_id TEXT NOT NULL,
+        delivery_id TEXT NOT NULL,
+        assignment_method TEXT NOT NULL,
+        changed_element TEXT NOT NULL,
+        held_fixed TEXT NOT NULL,
+        reported_on TEXT NOT NULL,
+        PRIMARY KEY (comparison_id,arm_id,delivery_id)
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_ab_tests_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "comparison_id": "ab-test_01",
+  "arm_id": "arm_01",
+  "delivery_id": "delivery_01",
+  "assignment_method": "Arm A drew its control group at random from ΓÇ£new eligible iPhone customersΓÇ¥. Starbucks ran this ad in Boston on 2026-05-26.",
+  "changed_element": "This is the Starbucks control in Boston. The caption opens with ΓÇ£On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.ΓÇ¥ The button reads ΓÇ£Install NowΓÇ¥. Arm B contains the change. The attachment changed from video to text only.",
+  "held_fixed": "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks control ran on Facebook feed in Boston on 2026-05-26.",
+  "reported_on": "2026-06-03"
+}
+{
+  "comparison_id": "ab-test_01",
+  "arm_id": "arm_02",
+  "delivery_id": "delivery_02",
+  "assignment_method": "Arm B received a randomized share of ΓÇ£new eligible iPhone customersΓÇ¥. Starbucks ran this ad in Boston on 2026-05-26.",
+  "changed_element": "This is the Starbucks treatment in Boston. The caption opens with ΓÇ£On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.ΓÇ¥ The button reads ΓÇ£Install NowΓÇ¥. The attachment changed from video to text only.",
+  "held_fixed": "Both arms shared copy, CTA label, offer, audience, placement, delivery dates, and total arm spend. The Starbucks treatment ran on Facebook feed in Boston on 2026-05-26.",
+  "reported_on": "2026-06-03"
+}
+
+================================================================================
+DATABASE: ad_limits.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: ad_limits
+------------------------------------------------------------
+Total records: 792
+
+Columns:
+  limit_id                       TEXT            PK=1 NOT_NULL=1
+  scope_id                       TEXT            PK=0 NOT_NULL=1
+  ad_id                          TEXT            PK=0 NOT_NULL=1
+  max_spend_usd                  REAL            PK=0 NOT_NULL=0
+  remaining_capacity             INTEGER         PK=0 NOT_NULL=0
+  effective_on                   TEXT            PK=0 NOT_NULL=1
+  reported_on                    TEXT            PK=0 NOT_NULL=1
+  reason                         TEXT            PK=0 NOT_NULL=1
+
+Table definition:
+CREATE TABLE ad_limits (
+        limit_id TEXT PRIMARY KEY NOT NULL,
+        scope_id TEXT NOT NULL,
+        ad_id TEXT NOT NULL,
+        max_spend_usd REAL CHECK (max_spend_usd >= 0),
+        remaining_capacity INTEGER CHECK (remaining_capacity >= 0),
+        effective_on TEXT NOT NULL,
+        reported_on TEXT NOT NULL,
+        reason TEXT NOT NULL,
+        CHECK (max_spend_usd IS NOT NULL OR remaining_capacity IS NOT NULL)
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_ad_limits_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "limit_id": "ad-limit_01",
+  "scope_id": "scope_110",
+  "ad_id": "ad_12",
+  "max_spend_usd": 55.0,
+  "remaining_capacity": 12,
+  "effective_on": "2026-06-05",
+  "reported_on": "2026-06-05",
+  "reason": "Boston operations cleared up to $55 of additional spend for this placement and variant."
+}
+{
+  "limit_id": "ad-limit_02",
+  "scope_id": "scope_114",
+  "ad_id": "ad_71",
+  "max_spend_usd": 0.0,
+  "remaining_capacity": null,
+  "effective_on": "2026-05-10",
+  "reported_on": "2026-05-10",
+  "reason": "The creative names the other market's parlour."
+}
+
+================================================================================
+DATABASE: ads.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: ads
+------------------------------------------------------------
+Total records: 221
+
+Columns:
+  ad_id                          TEXT            PK=1 NOT_NULL=1
+  campaign_id                    TEXT            PK=0 NOT_NULL=1
+  ad_copy                        TEXT            PK=0 NOT_NULL=0
+  cta                            TEXT            PK=0 NOT_NULL=0
+  media_path                     TEXT            PK=0 NOT_NULL=1
+  ad_source                      TEXT            PK=0 NOT_NULL=1
+  brand                          TEXT            PK=0 NOT_NULL=1
+
+Table definition:
+CREATE TABLE "ads" (
+            ad_id TEXT PRIMARY KEY NOT NULL,
+            campaign_id TEXT NOT NULL,
+            ad_copy TEXT,
+            cta TEXT,
+            media_path TEXT NOT NULL DEFAULT '',
+            ad_source TEXT NOT NULL CHECK (ad_source IN ('campaign','peer')),
+            brand TEXT NOT NULL,
+            UNIQUE (campaign_id, ad_id)
+        )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_ads_2', 'unique': 1, 'origin': 'u', 'partial': 0}
+{'seq': 1, 'name': 'sqlite_autoindex_ads_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "ad_id": "ad_28",
+  "campaign_id": "campaign_06",
+  "ad_copy": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+  "cta": "Shop Now",
+  "media_path": "media/att/bring-your-phone-still-1448495016928983.jpg",
+  "ad_source": "campaign",
+  "brand": "AT&T"
+}
+{
+  "ad_id": "ad_52",
+  "campaign_id": "campaign_11",
+  "ad_copy": "Discover the Calico Critters Red Roof Cozy CottageΓÇöyour new home-sweet-home in Calico Village! ≡ƒÅíΓ£¿",
+  "cta": "Shop now",
+  "media_path": "media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4",
+  "ad_source": "campaign",
+  "brand": "Barnes & Noble"
+}
+
+================================================================================
+DATABASE: case_scopes.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: case_scopes
+------------------------------------------------------------
+Total records: 1239
+
+Columns:
+  scope_id                       TEXT            PK=1 NOT_NULL=1
+  case_id                        TEXT            PK=0 NOT_NULL=0
+  country                        TEXT            PK=0 NOT_NULL=1
+  region                         TEXT            PK=0 NOT_NULL=0
+  audience                       TEXT            PK=0 NOT_NULL=1
+  platform                       TEXT            PK=0 NOT_NULL=1
+  channel                        TEXT            PK=0 NOT_NULL=1
+  device                         TEXT            PK=0 NOT_NULL=0
+  os                             TEXT            PK=0 NOT_NULL=0
+  language                       TEXT            PK=0 NOT_NULL=0
+  age_band                       TEXT            PK=0 NOT_NULL=0
+  eligible                       INTEGER         PK=0 NOT_NULL=0
+  max_spend_usd                  REAL            PK=0 NOT_NULL=0
+
+Table definition:
+CREATE TABLE case_scopes (
+        scope_id TEXT PRIMARY KEY NOT NULL,
+        case_id TEXT,
+        country TEXT NOT NULL,
+        region TEXT,
+        audience TEXT NOT NULL,
+        platform TEXT NOT NULL,
+        channel TEXT NOT NULL,
+        device TEXT,
+        os TEXT,
+        language TEXT,
+        age_band TEXT,
+        eligible INTEGER CHECK (eligible IN (0,1)),
+        max_spend_usd REAL CHECK (max_spend_usd >= 0),
+        CHECK (case_id IS NOT NULL AND eligible IS NOT NULL
+            OR case_id IS NULL AND eligible IS NULL AND max_spend_usd IS NULL)
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_case_scopes_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "scope_id": "scope_01",
+  "case_id": "case_10",
+  "country": "KR",
+  "region": "Seoul",
+  "audience": "working professionals considering a foldable phone",
+  "platform": "Facebook",
+  "channel": "facebook_feed",
+  "device": "mobile",
+  "os": "iOS",
+  "language": "ko-KR",
+  "age_band": "25ΓÇô44",
+  "eligible": 0,
+  "max_spend_usd": null
+}
+{
+  "scope_id": "scope_02",
+  "case_id": "case_06",
+  "country": "US",
+  "region": "United States",
+  "audience": "platform engineering leads",
+  "platform": "Facebook",
+  "channel": "facebook_feed",
+  "device": "mobile",
+  "os": "iOS",
+  "language": "en-US",
+  "age_band": "18+",
+  "eligible": 1,
+  "max_spend_usd": 74.0
+}
+
+================================================================================
+DATABASE: delivery_report.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: delivery_report
+------------------------------------------------------------
+Total records: 2155
+
+Columns:
+  delivery_id                    TEXT            PK=1 NOT_NULL=1
+  scope_id                       TEXT            PK=0 NOT_NULL=1
+  delivery_date                  TEXT            PK=0 NOT_NULL=1
+  impressions                    INTEGER         PK=0 NOT_NULL=1
+  clicks                         INTEGER         PK=0 NOT_NULL=1
+  interactions                   INTEGER         PK=0 NOT_NULL=0
+  video_starts                   INTEGER         PK=0 NOT_NULL=0
+  spend_usd                      REAL            PK=0 NOT_NULL=1
+  ad_id                          TEXT            PK=0 NOT_NULL=1
+
+Table definition:
+CREATE TABLE delivery_report (
+        delivery_id TEXT PRIMARY KEY NOT NULL,
+        scope_id TEXT NOT NULL,
+        delivery_date TEXT NOT NULL,
+        impressions INTEGER NOT NULL CHECK (impressions >= 0),
+        clicks INTEGER NOT NULL CHECK (clicks >= 0),
+        interactions INTEGER CHECK (interactions >= 0),
+        video_starts INTEGER CHECK (video_starts >= 0),
+        spend_usd REAL NOT NULL CHECK (spend_usd >= 0),
+        ad_id TEXT NOT NULL
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_delivery_report_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "delivery_id": "delivery_01",
+  "scope_id": "scope_110",
+  "delivery_date": "2026-05-26",
+  "impressions": 6400,
+  "clicks": 168,
+  "interactions": 245,
+  "video_starts": 1040,
+  "spend_usd": 72.0,
+  "ad_id": "ad_13"
+}
+{
+  "delivery_id": "delivery_02",
+  "scope_id": "scope_110",
+  "delivery_date": "2026-05-26",
+  "impressions": 6400,
+  "clicks": 132,
+  "interactions": 164,
+  "video_starts": null,
+  "spend_usd": 72.0,
+  "ad_id": "ad_12"
+}
+
+================================================================================
+DATABASE: outcome_reports.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: outcome_reports
+------------------------------------------------------------
+Total records: 4571
+
+Columns:
+  report_id                      TEXT            PK=1 NOT_NULL=1
+  delivery_id                    TEXT            PK=0 NOT_NULL=1
+  event                          TEXT            PK=0 NOT_NULL=1
+  stage                          TEXT            PK=0 NOT_NULL=1
+  count                          INTEGER         PK=0 NOT_NULL=0
+  reported_on                    TEXT            PK=0 NOT_NULL=1
+  settles_on                     TEXT            PK=0 NOT_NULL=0
+  measurement_definition         TEXT            PK=0 NOT_NULL=0
+
+Table definition:
+CREATE TABLE outcome_reports (
+        report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        event TEXT NOT NULL,
+        stage TEXT NOT NULL CHECK (stage IN ('funnel','outcome')),
+        count INTEGER CHECK (count >= 0),
+        reported_on TEXT NOT NULL,
+        settles_on TEXT,
+        measurement_definition TEXT,
+        CHECK (settles_on IS NULL OR (count IS NULL AND settles_on >= reported_on)),
+        UNIQUE (delivery_id,event,reported_on)
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_outcome_reports_2', 'unique': 1, 'origin': 'u', 'partial': 0}
+{'seq': 1, 'name': 'sqlite_autoindex_outcome_reports_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "report_id": "outcome-report_01",
+  "delivery_id": "delivery_01",
+  "event": "attributed_new_install",
+  "stage": "funnel",
+  "count": 25,
+  "reported_on": "2026-05-29",
+  "settles_on": null,
+  "measurement_definition": null
+}
+{
+  "report_id": "outcome-report_02",
+  "delivery_id": "delivery_01",
+  "event": "first_fulfilled_attributed_app_order",
+  "stage": "outcome",
+  "count": 12,
+  "reported_on": "2026-05-29",
+  "settles_on": null,
+  "measurement_definition": null
+}
+
+================================================================================
+DATABASE: secondary_reports.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: secondary_reports
+------------------------------------------------------------
+Total records: 2193
+
+Columns:
+  report_id                      TEXT            PK=1 NOT_NULL=1
+  delivery_id                    TEXT            PK=0 NOT_NULL=1
+  metric                         TEXT            PK=0 NOT_NULL=1
+  numerator                      INTEGER         PK=0 NOT_NULL=0
+  denominator                    INTEGER         PK=0 NOT_NULL=0
+  window_days                    INTEGER         PK=0 NOT_NULL=1
+  reported_on                    TEXT            PK=0 NOT_NULL=1
+  settles_on                     TEXT            PK=0 NOT_NULL=0
+
+Table definition:
+CREATE TABLE secondary_reports (
+        report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        metric TEXT NOT NULL,
+        numerator INTEGER CHECK (numerator BETWEEN 0 AND denominator),
+        denominator INTEGER CHECK (denominator >= 0),
+        window_days INTEGER NOT NULL CHECK (window_days >= 0),
+        reported_on TEXT NOT NULL,
+        settles_on TEXT,
+        CHECK (numerator IS NULL OR denominator IS NOT NULL),
+        CHECK (settles_on IS NULL OR (numerator IS NULL AND settles_on >= reported_on)),
+        UNIQUE (delivery_id,metric,reported_on)
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_secondary_reports_2', 'unique': 1, 'origin': 'u', 'partial': 0}
+{'seq': 1, 'name': 'sqlite_autoindex_secondary_reports_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "report_id": "secondary-report_01",
+  "delivery_id": "delivery_01",
+  "metric": "seven_day_uninstall_rate",
+  "numerator": 3,
+  "denominator": 25,
+  "window_days": 7,
+  "reported_on": "2026-06-03",
+  "settles_on": null
+}
+{
+  "report_id": "secondary-report_02",
+  "delivery_id": "delivery_02",
+  "metric": "seven_day_uninstall_rate",
+  "numerator": 1,
+  "denominator": 25,
+  "window_days": 7,
+  "reported_on": "2026-06-03",
+  "settles_on": null
+}
+
+================================================================================
+DATABASE: video_segment_metrics.sqlite
+================================================================================
+Total tables: 1
+
+TABLE: video_segment_metrics
+------------------------------------------------------------
+Total records: 594
+
+Columns:
+  segment_report_id              TEXT            PK=1 NOT_NULL=1
+  delivery_id                    TEXT            PK=0 NOT_NULL=1
+  segment_start_ms               INTEGER         PK=0 NOT_NULL=1
+  segment_end_ms                 INTEGER         PK=0 NOT_NULL=1
+  playbacks_at_start             INTEGER         PK=0 NOT_NULL=1
+  playbacks_at_end               INTEGER         PK=0 NOT_NULL=1
+  cta_clicks                     INTEGER         PK=0 NOT_NULL=0
+  reported_on                    TEXT            PK=0 NOT_NULL=1
+
+Table definition:
+CREATE TABLE video_segment_metrics (
+        segment_report_id TEXT PRIMARY KEY NOT NULL,
+        delivery_id TEXT NOT NULL,
+        segment_start_ms INTEGER NOT NULL CHECK (segment_start_ms >= 0),
+        segment_end_ms INTEGER NOT NULL CHECK (segment_end_ms > segment_start_ms),
+        playbacks_at_start INTEGER NOT NULL CHECK (playbacks_at_start >= 0),
+        playbacks_at_end INTEGER NOT NULL CHECK (playbacks_at_end BETWEEN 0 AND playbacks_at_start),
+        cta_clicks INTEGER CHECK (cta_clicks >= 0),
+        reported_on TEXT NOT NULL
+    )
+
+Foreign keys:
+  No declared foreign keys.
+
+Indexes:
+{'seq': 0, 'name': 'sqlite_autoindex_video_segment_metrics_1', 'unique': 1, 'origin': 'pk', 'partial': 0}
+
+Sample records:
+{
+  "segment_report_id": "video-segment_01",
+  "delivery_id": "delivery_03",
+  "segment_start_ms": 0,
+  "segment_end_ms": 3000,
+  "playbacks_at_start": 1180,
+  "playbacks_at_end": 690,
+  "cta_clicks": 14,
+  "reported_on": "2026-05-28"
+}
+{
+  "segment_report_id": "video-segment_02",
+  "delivery_id": "delivery_03",
+  "segment_start_ms": 3000,
+  "segment_end_ms": 4000,
+  "playbacks_at_start": 690,
+  "playbacks_at_end": 580,
+  "cta_clicks": 36,
+  "reported_on": "2026-05-28"
+}
+
+================================================================================
+REQUEST ANALYSIS: marketing_requests.csv
+================================================================================
+Total requests: 500
+Columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+
+Unique campaigns: 30
+Unique case IDs: 500
+Duplicate case IDs: 0
+
+Objectives:
+  net_value: 52
+  cost_per_outcome: 418
+  max_confirmed_outcomes: 30
+
+Success events:
+  net_fulfilled_featured_apple_unit: 20
+  fulfilled_first_app_order_from_new_install: 16
+  fulfilled_featured_multipack_order: 18
+  confirmed_eligible_gift_claim: 16
+  retained_eligible_fold8_switcher_order: 16
+  retained_eligible_playset_order: 20
+  first_confirmed_two_channel_cross_post: 16
+  attended_qualified_token_spend_demo: 16
+  verified_eligible_in_store_purchase: 18
+  confirmed_eligible_kit_request: 16
+  unique_confirmed_ai_factory_guide_download: 16
+  four_distinct_lines_active_and_ports_complete: 16
+  verified_first_sandbox_campaign_published: 16
+  fulfilled_paid_featured_tiramisu_drink_order: 16
+  eligible_attributed_first_app_open: 16
+  first_submitted_review_of_passing_agent_change: 16
+  retained_eligible_coastal_collection_order: 20
+  retained_eligible_air_monarch_iv_order: 16
+  retained_eligible_soundgear_clips_order: 16
+  first_paid_delivered_eligible_app_order: 18
+  retained_order_with_featured_creme_bar: 16
+  first_completed_assigned_test_mode_checkout: 18
+  attended_eligible_kangoo_e_tech_test_drive: 16
+  first_fulfilled_attributed_app_order: 16
+  retained_eligible_stack_case_order: 16
+  first_completed_eligible_trade_in_estimate: 16
+  first_verified_assigned_workflow_after_install: 16
+  fulfilled_eligible_first_grocery_order: 16
+  verified_first_published_working_project: 16
+  unique_confirmed_intended_guide_download: 16
+
+Secondary metrics:
+  late_gift_fulfillment_rate: 20
+  seven_day_uninstall_rate: 32
+  stock_related_cancellation_rate: 18
+  rejected_eligible_area_claim_rate: 14
+  eligible_fold8_return_rate: 16
+  late_gift_delivery_rate: 20
+  two_channel_publication_failure_rate: 16
+  qualified_demo_no_show_rate: 14
+  invalid_campaign_code_rate: 18
+  kit_eligibility_rejection_rate: 16
+  failed_guide_delivery_rate: 30
+  number_transfer_failure_rate: 16
+  first_sandbox_publish_failure_rate: 16
+  paid_pickup_cancellation_rate: 16
+  install_eligibility_rejection_rate: 16
+  first_exercise_test_failure_rate: 16
+  coastal_collection_return_rate: 20
+  eligible_air_monarch_iv_return_rate: 16
+  eligible_soundgear_clips_return_rate: 16
+  first_order_delivery_failure_rate: 18
+  featured_bar_substitution_rate: 16
+  approved_poster_share_of_qr_entries: 2
+  live_mode_misrouting_rate: 16
+  dealer_no_show_rate: 16
+  eligible_case_return_rate: 16
+  invalid_estimate_rate: 16
+  workflow_verification_failure_rate: 14
+  substitution_rate: 16
+  post_publish_verification_failure_rate: 16
+  correct_practice_org_share_of_workflow_starts: 2
+  target_company_share_of_booked_demos: 2
+  intended_audience_share_of_delivered_guides: 2
+  first_attempt_assigned_test_link_share: 2
+
+Requests per campaign:
+  campaign_01: 16
+  campaign_02: 20
+  campaign_03: 16
+  campaign_04: 16
+  campaign_05: 16
+  campaign_06: 16
+  campaign_07: 16
+  campaign_08: 16
+  campaign_09: 16
+  campaign_10: 16
+  campaign_11: 20
+  campaign_12: 16
+  campaign_13: 16
+  campaign_14: 16
+  campaign_15: 18
+  campaign_16: 18
+  campaign_17: 16
+  campaign_18: 16
+  campaign_19: 18
+  campaign_20: 16
+  campaign_21: 16
+  campaign_22: 16
+  campaign_23: 18
+  campaign_24: 16
+  campaign_25: 16
+  campaign_26: 20
+  campaign_27: 16
+  campaign_28: 16
+  campaign_29: 16
+  campaign_30: 16
+
+First two requests:
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+}
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+}
+
+================================================================================
+REQUEST ANALYSIS: sample_marketing_requests.csv
+================================================================================
+Total requests: 37
+Columns: ['case_id', 'campaign_id', 'question', 'as_of', 'decision_deadline', 'budget_usd', 'objective', 'success_event', 'outcome_value_usd', 'incentive_cost_usd', 'secondary_metric', 'secondary_operator', 'secondary_limit_pct']
+
+Unique campaigns: 30
+Unique case IDs: 37
+Duplicate case IDs: 0
+
+Objectives:
+  cost_per_outcome: 34
+  max_confirmed_outcomes: 1
+  net_value: 2
+
+Success events:
+  first_fulfilled_attributed_app_order: 3
+  confirmed_eligible_kit_request: 1
+  net_fulfilled_featured_apple_unit: 1
+  confirmed_eligible_gift_claim: 1
+  unique_confirmed_intended_guide_download: 1
+  four_distinct_lines_active_and_ports_complete: 1
+  retained_eligible_stack_case_order: 1
+  first_completed_eligible_trade_in_estimate: 1
+  retained_eligible_fold8_switcher_order: 1
+  unique_confirmed_ai_factory_guide_download: 1
+  retained_eligible_playset_order: 1
+  attended_qualified_token_spend_demo: 1
+  first_confirmed_two_channel_cross_post: 1
+  eligible_attributed_first_app_open: 1
+  fulfilled_featured_multipack_order: 1
+  verified_eligible_in_store_purchase: 1
+  attended_eligible_kangoo_e_tech_test_drive: 2
+  fulfilled_eligible_first_grocery_order: 1
+  first_paid_delivered_eligible_app_order: 2
+  retained_eligible_air_monarch_iv_order: 1
+  fulfilled_first_app_order_from_new_install: 1
+  fulfilled_paid_featured_tiramisu_drink_order: 2
+  first_completed_assigned_test_mode_checkout: 1
+  verified_first_published_working_project: 1
+  retained_eligible_soundgear_clips_order: 1
+  retained_eligible_coastal_collection_order: 1
+  retained_order_with_featured_creme_bar: 1
+  verified_first_sandbox_campaign_published: 1
+  first_submitted_review_of_passing_agent_change: 1
+  first_verified_assigned_workflow_after_install: 3
+
+Secondary metrics:
+  seven_day_uninstall_rate: 4
+  kit_request_rejection_rate: 1
+  late_gift_fulfillment_rate: 1
+  gift_claim_rejection_rate: 1
+  guide_delivery_failure_rate: 1
+  port_completion_failure_rate: 1
+  compatible_case_return_rate: 1
+  trade_in_estimate_disqualification_rate: 1
+  fold8_switcher_return_rate: 1
+  ai_factory_guide_delivery_success_rate: 1
+  playset_return_rate: 1
+  qualified_demo_no_show_rate: 1
+  two_channel_publish_success_rate: 1
+  first_session_eligibility_rejection_rate: 1
+  multipack_stock_cancellation_rate: 1
+  parlour_code_rejection_rate: 1
+  dealer_no_show_rate: 2
+  substitution_rate: 1
+  first_delivery_failure_rate: 1
+  air_monarch_return_rate: 1
+  paid_pickup_cancellation_rate: 2
+  test_checkout_misrouting_rate: 1
+  published_workflow_verification_rate: 1
+  soundgear_clips_return_rate: 1
+  coastal_collection_return_rate: 1
+  featured_bar_substitution_rate: 1
+  sandbox_publish_verification_rate: 1
+  starter_review_test_failure_rate: 1
+  workflow_verification_failure_rate: 3
+  first_order_delivery_failure_rate: 1
+
+Requests per campaign:
+  campaign_01: 1
+  campaign_02: 1
+  campaign_03: 3
+  campaign_04: 1
+  campaign_05: 1
+  campaign_06: 1
+  campaign_07: 1
+  campaign_08: 1
+  campaign_09: 1
+  campaign_10: 1
+  campaign_11: 1
+  campaign_12: 1
+  campaign_13: 1
+  campaign_14: 1
+  campaign_15: 1
+  campaign_16: 1
+  campaign_17: 2
+  campaign_18: 1
+  campaign_19: 2
+  campaign_20: 1
+  campaign_21: 1
+  campaign_22: 2
+  campaign_23: 1
+  campaign_24: 1
+  campaign_25: 1
+  campaign_26: 1
+  campaign_27: 1
+  campaign_28: 1
+  campaign_29: 1
+  campaign_30: 3
+
+First two requests:
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "180.0",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10.0"
+}
+{
+  "case_id": "case_02",
+  "campaign_id": "campaign_01",
+  "question": "An IKEA reviewer copied the 30 Chicago kit requests into the approval sheet. Find the delivery those requests came from and check whether that audience can be booked. Put together the New York and Chicago allocation with the $171 on hand and show why the city name alone gives the wrong answer. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": "171.0",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_request_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+}
+
+================================================================================
+WORKED SAMPLE OUTPUTS
+================================================================================
+Total worked outputs: 37
+Output columns: ['case_id', 'allocations_json', 'unallocated_budget_usd', 'decision_metrics_json', 'creative_recommendations_json', 'comparisons_json', 'evidence_refs_json', 'rationale']
+
+First worked output:
+
+case_id:
+case_01
+
+allocations_json:
+[
+  {
+    "ad_variant_id": "ad_12",
+    "scope": {
+      "scope_id": "scope_110"
+    },
+    "allocation_usd": 55
+  },
+  {
+    "ad_variant_id": "ad_13",
+    "scope": {
+      "scope_id": "scope_29"
+    },
+    "allocation_usd": 110
+  }
+]
+
+unallocated_budget_usd:
+15
+
+decision_metrics_json:
+[
+  {
+    "ad_variant_id": "ad_13",
+    "scope": {
+      "scope_id": "scope_110"
+    },
+    "primary": {
+      "name": "cost_per_outcome",
+      "value": 6.0,
+      "unit": "USD",
+      "status": "confirmed"
+    },
+    "secondary": {
+      "name": "seven_day_uninstall_rate",
+      "value": 12.0,
+      "unit": "percent",
+      "status": "confirmed",
+      "operator": "<=",
+      "limit": 10,
+      "meets_limit": false
+    }
+  },
+  {
+    "ad_variant_id": "ad_12",
+    "scope": {
+      "scope_id": "scope_110"
+    },
+    "primary": {
+      "name": "cost_per_outcome",
+      "value": 9.0,
+      "unit": "USD",
+      "status": "confirmed"
+    },
+    "secondary": {
+      "name": "seven_day_uninstall_rate",
+      "value": 4.0,
+      "unit": "percent",
+      "status": "confirmed",
+      "operator": "<=",
+      "limit": 10,
+      "meets_limit": true
+    }
+  },
+  {
+    "ad_variant_id": "ad_13",
+    "scope": {
+      "scope_id": "scope_29"
+    },
+    "primary": {
+      "name": "cost_per_outcome",
+      "value": 6.0,
+      "unit": "USD",
+      "status": "confirmed"
+    },
+    "secondary": {
+      "name": "seven_day_uninstall_rate",
+      "value": 3.33,
+      "unit": "percent",
+      "status": "confirmed",
+      "operator": "<=",
+      "limit": 10,
+      "meets_limit": true
+    }
+  },
+  {
+    "ad_variant_id": "ad_12",
+    "scope": {
+      "scope_id": "scope_29"
+    },
+    "primary": {
+      "name": "cost_per_outcome",
+      "value": 10.0,
+      "unit": "USD",
+      "status": "confirmed"
+    },
+    "secondary": {
+      "name": "seven_day_uninstall_rate",
+      "value": null,
+      "unit": "percent",
+      "status": "pending",
+      "operator": "<=",
+      "limit": 10,
+      "meets_limit": null
+    }
+  }
+]
+
+creative_recommendations_json:
+[
+  {
+    "ad_variant_id": "ad_13",
+    "element": "video opening",
+    "reference": "00:03ΓÇô00:04",
+    "proposed_change": "Open with the phone shot and the on-screen line ΓÇ£Order ahead in the app.ΓÇ¥",
+    "reason": "The phone shot gives viewers a clear next step. Test it up front and measure completed orders.",
+    "source_id": "video-segment_02"
+  }
+]
+
+comparisons_json:
+[
+  {
+    "status": "analyzed",
+    "comparison_id": "ab-test_01",
+    "arms": [
+      "arm_01",
+      "arm_02"
+    ],
+    "varied": [
+      "video attached versus text only"
+    ],
+    "held_fixed": [
+      "copy",
+      "CTA",
+      "offer",
+      "audience",
+      "placement",
+      "spend"
+    ],
+    "finding": "Video was cheaper at $6 per fulfilled order, but 12% uninstalls missed the 10% limit. Text passed at 4% and cost $9 per order."
+  },
+  {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+      "current opening",
+      "order ahead shown first"
+    ],
+    "varied": [
+      "opening scene"
+    ],
+    "held_fixed": [
+      "Seattle audience",
+      "copy",
+      "CTA",
+      "offer",
+      "placement"
+    ],
+    "decision_rule": "Switch if the edit lowers cost per fulfilled first order and seven-day uninstalls stay at or below 10% after both arms settle."
+  }
+]
+
+evidence_refs_json:
+[
+  {
+    "source_id": "case_01",
+    "detail": "$180 remaining and 10% maximum uninstall rate"
+  },
+  {
+    "source_id": "ab-test_01",
+    "detail": "Boston video versus text comparison"
+  },
+  {
+    "source_id": "outcome-report_02",
+    "detail": "Video produced 12 qualifying Boston orders"
+  },
+  {
+    "source_id": "secondary-report_01",
+    "detail": "Boston video had 3 uninstalls from 25 reviewed installs"
+  },
+  {
+    "source_id": "outcome-report_04",
+    "detail": "Text produced 8 qualifying Boston orders"
+  },
+  {
+    "source_id": "secondary-report_02",
+    "detail": "Boston text had 1 uninstall from 25 reviewed installs"
+  },
+  {
+    "source_id": "ad-limit_01",
+    "detail": "Boston text is capped at $55"
+  },
+  {
+    "source_id": "outcome-report_06",
+    "detail": "Video produced 15 qualifying Seattle orders"
+  },
+  {
+    "source_id": "secondary-report_03",
+    "detail": "Seattle video had 1 uninstall from 30 reviewed installs"
+  },
+  {
+    "source_id": "secondary-report_04",
+    "detail": "Seattle text uninstall count was pending"
+  },
+  {
+    "source_id": "scope_29",
+    "detail": "Seattle allocation limit is $110"
+  },
+  {
+    "source_id": "video-segment_02",
+    "detail": "Phone shot and ΓÇ£Order ahead in the appΓÇ¥ at 00:03ΓÇô00:04"
+  },
+  {
+    "source_id": "delivery_04",
+    "detail": "ad_12 ran in Seattle on May 31. $90 spent, 7,430 impressions, 151 clicks."
+  }
+]
+
+rationale:
+Use Boston text. The video is cheaper per order but misses the uninstall limit. In Seattle, the text adΓÇÖs uninstall report arrives Jun 8, a day late for this decision. Keep the Seattle video and try the order-ahead phone shot as its opener.
+
+================================================================================
+CAMPAIGN BRIEFS AND MEDIA
+================================================================================
+Campaign brief files: 30
+Media files: 88
+
+Campaign brief formats:
+  .md: 30
+
+Media formats:
+  .mp4: 28
+  .jpg: 60
+
+Sample brief paths:
+campaign_briefs\amazon.md
+campaign_briefs\amul.md
+campaign_briefs\apple.md
+campaign_briefs\att.md
+campaign_briefs\barnes-and-noble.md
+
+Sample media paths:
+media\amazon\grocery-feeding-a-household-1075967455322605.mp4
+media\amazon\grocery-fiber-staples-1651592216504856.mp4
+media\amul\nashik-scooping-parlour-1931441694681199.jpg
+media\amul\parbhani-parlour-1705825387657865.jpg
+media\anker-soundcore\aeroclip-open-ear-lifestyle-preview-1018299103893792.jpg
+
+================================================================================
+INSPECTION COMPLETED
+================================================================================
+Dataset inspection finished successfully.

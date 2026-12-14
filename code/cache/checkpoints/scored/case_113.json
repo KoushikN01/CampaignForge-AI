@@ -1,0 +1,202 @@
+{
+  "case_id": "case_113",
+  "row": {
+    "case_id": "case_113",
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1923,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.434,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 53,
+          "window_days": 3
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_311"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.303,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 14.7541,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": false,
+          "numerator": 9,
+          "denominator": 61,
+          "window_days": 3
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_312"
+        },
+        "spend_usd": 109,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12,
+          "meets_limit": true,
+          "numerator": 5,
+          "denominator": 50,
+          "window_days": 3
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Retain the concise prompt copy ('Schedule a test post / Open on the calendar') because it satisfies the secondary two-channel publication failure rate limit (9.44% vs 12.0% cap), whereas variants utilizing the longer scheduling checklist copy exceed the failure rate limit.",
+        "reference": "ad_58, scope_311"
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "element": "ad_copy",
+        "proposed_change": "Do not roll out ad_61 in US Eastern (scope_311) due to failure of the secondary constraint (publication failure rate of 14.75% exceeds the 12.0% limit).",
+        "reference": "ad_61, scope_311"
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_1_control_ad_58",
+          "arm_2_treatment_ad_61_variant"
+        ],
+        "varied": [
+          "workspace prompt text and preview checklist elements"
+        ],
+        "held_fixed": [
+          "geo region (US Eastern)",
+          "channel (workspace_prompt)",
+          "device (desktop)",
+          "os (web)",
+          "audience (eligible small marketing workspaces)"
+        ],
+        "decision_rule": "Switch the primary workspace prompt variant if the treatment achieves a lower cost per confirmed first cross-post while maintaining the two-channel publication failure rate at or below 12.0% with at least $24 allocated per arm."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_113",
+        "detail": "Objective: cost_per_outcome; budget: $174.0; reporting cutoff: 2026-04-07; decision deadline: 2026-04-10."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Client advertisement ad_58; CTA: Schedule a test post."
+      },
+      {
+        "source_id": "scope_311",
+        "detail": "Placement scope_311; eligible: True; spending cap: 101.0 USD. US Eastern scope with max spend $101.0, allocated $45.0 for ad_58."
+      },
+      {
+        "source_id": "delivery_786",
+        "detail": "Historical delivery for ad_58 in scope_311."
+      },
+      {
+        "source_id": "outcome-report_1571",
+        "detail": "Outcome evidence for ad_58 in scope_311; aggregate status: confirmed; aggregate confirmed subtotal: 26."
+      },
+      {
+        "source_id": "secondary-report_855",
+        "detail": "Secondary metric evidence for ad_58 in scope_311; aggregate status: confirmed; aggregate numerator: 5; aggregate denominator: 53. ad_58 secondary failure rate 9.44% meets the <=12.0% limit."
+      },
+      {
+        "source_id": "ad-limit_46",
+        "detail": "Active advertisement limit for ad_58 in scope_311; maximum spend: 45.0; remaining capacity: None."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Client advertisement ad_61; CTA: Schedule a test post."
+      },
+      {
+        "source_id": "delivery_788",
+        "detail": "Historical delivery for ad_61 in scope_311."
+      },
+      {
+        "source_id": "outcome-report_1575",
+        "detail": "Outcome evidence for ad_61 in scope_311; aggregate status: confirmed; aggregate confirmed subtotal: 33."
+      },
+      {
+        "source_id": "secondary-report_857",
+        "detail": "Secondary metric evidence for ad_61 in scope_311; aggregate status: confirmed; aggregate numerator: 9; aggregate denominator: 61. ad_61 in US Eastern secondary failure rate 14.75% fails the <=12.0% limit."
+      },
+      {
+        "source_id": "scope_312",
+        "detail": "Placement scope_312; eligible: True; spending cap: 64.0 USD. US Pacific scope with max spend $64.0, allocated $64.0 for ad_61."
+      },
+      {
+        "source_id": "delivery_787",
+        "detail": "Historical delivery for ad_61 in scope_312."
+      },
+      {
+        "source_id": "outcome-report_1573",
+        "detail": "Outcome evidence for ad_61 in scope_312; aggregate status: confirmed; aggregate confirmed subtotal: 20."
+      },
+      {
+        "source_id": "secondary-report_856",
+        "detail": "Secondary metric evidence for ad_61 in scope_312; aggregate status: confirmed; aggregate numerator: 5; aggregate denominator: 50."
+      }
+    ],
+    "rationale": "Allocate $45.00 to ad_58 in scope_311. Historical cost per outcome is $4.1923. The secondary metric is 9.4340% and meets the required limit. Projected qualifying outcomes: 10.7339, assuming historical efficiency continues. Allocate $64.00 to ad_61 in scope_312. Historical cost per outcome is $5.4500. The secondary metric is 10.0000% and meets the required limit. Projected qualifying outcomes: 11.7431, assuming historical efficiency continues. ad_61 in scope_311: secondary_constraint_failed. Retain $65.00 unallocated. Decision uses evidence available by 2026-04-07."
+  },
+  "trace_path": "C:\\Users\\KAUSHIK N RAJ\\OneDrive\\Desktop\\hackerank\\hackerrank-orchestrate-december26\\code\\traces\\scored\\case_113_d7d07947db3c474199ee31bb0d90ef15.json"
+}
